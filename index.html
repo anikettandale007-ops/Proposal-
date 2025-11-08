@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Will You Be Mine?</title>
+  <style>
+    :root {
+      --bg: #fff0f6;
+      --card: #fff;
+      --accent: #ff477e;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', system-ui, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, var(--bg), #fff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      padding: 30px;
+      text-align: center;
+    }
+    h1 {
+      color: var(--accent);
+      font-size: 22px;
+    }
+    p {
+      font-size: 18px;
+      margin: 20px 0;
+      color: #333;
+      line-height: 1.4;
+    }
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    button {
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .yes {
+      background: linear-gradient(90deg, #ff8fab, #ff477e);
+      color: white;
+    }
+    .no {
+      border: 2px solid #ffb3c6;
+      color: #ff477e;
+      background: transparent;
+    }
+    .yes:hover {
+      background: linear-gradient(90deg, #ff477e, #ff8fab);
+    }
+    .no:hover {
+      background: #ffe6eb;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .popup {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      max-width: 400px;
+    }
+    .popup h2 {
+      color: #ff477e;
+      margin-bottom: 10px;
+    }
+    .popup button {
+      background: #ff477e;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>💖 Will You Be Mine?</h1>
+    <p>Jab se tu mili hai, zindagi ek movie ban gayi hai…<br>
+    aur main bas tera hero banna chahta hoon 💕</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes ❤️</button>
+      <button class="no" onclick="sayNo()">No 😅</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <h2>🥺 Please na!</h2>
+      <p>Ek chance to de de, tu hi meri heroine hai 💖</p>
+      <button onclick="closePopup()">Okay 😳</button>
+    </div>
+  </div>
+
+  <script>
+    function sayYes() {
+      alert('Awww… I knew it 😍 You made my movie a happy ending!');
+    }
+    function sayNo() {
+      document.getElementById('overlay').classList.add('show');
+    }
+    function closePopup() {
+      document.getElementById('overlay').classList.remove('show');
+    }
+  </script>
+</body>
+</html>
